@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulado da CNH</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#00643c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Simulado CNH">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f17);--ink:light-dark(#14211b,#eef6f1);--mut:light-dark(#4d5c54,#a9bdb2);--line:light-dark(#cfd9d3,#2d4a3d);--card:light-dark(#f1f5f2,#12301f);--g:#00643c;--y:#ffcc00;--ok:light-dark(#00713f,#5fdc9b);--okb:light-dark(#d9f3e4,#0d4a2f);--no:light-dark(#b3161f,#ff9a9a);--nob:light-dark(#fde3e3,#56201f)}
@@ -42,6 +49,8 @@ button.p{background:var(--y);border-color:var(--y);color:#14211b;font-weight:800
 <input id="nome" maxlength="20" autocomplete="nickname" placeholder="Nome ou apelido">
 <button class="p" id="go">Começar simulado</button>
 <p class="m" id="nov"></p>
+<button id="inst">Instalar como app</button>
+<div class="ask" id="como" role="status" hidden></div>
 </div>
 </main>
 
@@ -187,6 +196,21 @@ async function envia(r){if(!db)return;try{await db.doc('ranking/'+r.id).set(r);p
   const f=get('pend',null);(f===null?meus:meus.filter(r=>f.includes(r.id))).forEach(envia);if(f===null)put('pend',[]);
   db.collection('ranking').orderBy('pontos','desc').limit(200).onSnapshot(s=>{rem=s.docs.map(d=>d.data());lista()},()=>{est='Ranking compartilhado indisponível agora.';lista()});
 }catch{est='Resultados salvos neste aparelho.';lista()}})();
+
+// ---- instalar como app (PWA) ----
+let conv=null;
+const emApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const aviso=t=>{$('como').textContent=t;$('como').hidden=false};
+$('inst').hidden=emApp();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();conv=e});
+addEventListener('appinstalled',()=>{conv=null;$('inst').hidden=true;aviso('App instalado. Procure o ícone Simulado CNH na tela inicial.')});
+$('inst').onclick=async()=>{
+  if(conv){const c=conv;conv=null;c.prompt();await c.userChoice.catch(()=>{});return}
+  aviso(ios?'No iPhone ou iPad: abra esta página no Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.'
+    :'Abra o menu do navegador e toque em Instalar app ou Adicionar à tela inicial. Se já estiver instalado, procure o ícone Simulado CNH.');
+};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 // ---- eventos ----
 setInterval(()=>{if(!j||$('quiz').hidden||document.hidden)return;if(j.qs[j.n].r===null||j.n<29)j.s++;$('clk').textContent=mmss(Math.max(0,LIM-j.s));if(j.s%5===0)put('jogo',j);if(j.s>=LIM)acaba(true)},1000);
