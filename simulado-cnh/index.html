@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulado da CNH</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f17);--ink:light-dark(#14211b,#eef6f1);--mut:light-dark(#4d5c54,#a9bdb2);--line:light-dark(#cfd9d3,#2d4a3d);--card:light-dark(#f1f5f2,#12301f);--g:#00643c;--y:#ffcc00;--ok:light-dark(#00713f,#5fdc9b);--okb:light-dark(#d9f3e4,#0d4a2f);--no:light-dark(#b3161f,#ff9a9a);--nob:light-dark(#fde3e3,#56201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,Arial,sans-serif;overflow-x:clip}
+.w{max-width:760px;margin:auto;padding:0 16px}
+h1,h2,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;border-radius:10px;border:2px solid var(--line);background:none;padding:10px 18px;font-weight:600}
+button.p{background:var(--y);border-color:var(--y);color:#14211b;font-weight:800;font-size:19px}
+:focus-visible{outline:3px solid light-dark(#0a58ca,#8fc1ff);outline-offset:2px}
+.m{color:var(--mut);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+.sky{background:linear-gradient(#8fd0ee,#e3f4f7);position:relative;overflow:hidden}
+.sky>svg{display:block;width:100%;height:clamp(330px,52vh,440px)}
+.pl{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:min(92%,520px);background:var(--g);color:#fff;border-radius:14px;padding:18px 20px 16px;box-shadow:inset 0 0 0 4px var(--g),inset 0 0 0 7px #fff}
+.pl h1{font-size:clamp(34px,9vw,50px);line-height:1.05;font-weight:800}
+.pl p{font-size:17px;margin-top:6px}
+.st{display:grid;gap:12px;padding-block:24px 30px}
+.st input{width:100%;min-height:50px;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 14px}
+.st label{font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sky>svg{filter:brightness(.62)}}:root[data-theme=dark] .sky>svg{filter:brightness(.62)}
+</style>
+<div class="sky">
+<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="660" cy="150" r="42" fill="#fff3b8"/><path d="M0 270Q130 190 270 250T540 225T800 260V440H0Z" fill="#8dbf9c"/><path d="M0 300Q180 240 380 285T800 280V440H0Z" fill="#4c9a63"/>
+<path d="M368 290H432L640 440H160Z" fill="#3b4245"/><path d="M368 290L160 440H176L371 290ZM432 290L640 440H624L429 290Z" fill="#fff"/><path d="M398 296h4l1 14h-6ZM396 322h8l2 22h-12ZM393 358h14l3 32h-20ZM388 406h24l3 34h-30Z" fill="#ffcc00"/>
+<path d="M176 90h12v262h-12ZM612 90h12v262h-12Z" fill="#8b979b"/><path d="M184 90h4v262h-4ZM620 90h4v262h-4Z" fill="#5f6b70"/>
+<g transform="translate(446 338)"><ellipse cx="42" cy="68" rx="50" ry="7" fill="#22282a"/><path d="M14 26L24 4Q26 0 32 0H54Q60 0 62 4L71 26Z" fill="#c9252d"/><path d="M20 25L28 7H57L64 25Z" fill="#bfe3ee"/><rect x="4" y="24" width="77" height="34" rx="9" fill="#e23a40"/><path d="M4 44h77v6q0 8-9 8H13q-9 0-9-8Z" fill="#a81c24"/><rect x="9" y="31" width="14" height="8" rx="3" fill="#ffd9a0"/><rect x="62" y="31" width="14" height="8" rx="3" fill="#ffd9a0"/><rect x="29" y="42" width="27" height="9" rx="2" fill="#fff"/><rect x="9" y="56" width="14" height="12" rx="3" fill="#1b2022"/><rect x="62" y="56" width="14" height="12" rx="3" fill="#1b2022"/></g>
+</svg>
+<div class="pl"><h1>Simulado da CNH</h1><p>30 questões, 60 minutos. Passe com 20 acertos.</p></div>
+</div>
+<div class="w st">
+<label for="nome">Seu nome no ranking</label>
+<input id="nome" maxlength="20" autocomplete="nickname" placeholder="Nome ou apelido">
+<button class="p" id="go">Começar simulado</button>
+<p class="m" id="nov"></p>
+</div>
+</main>
+
+<main id="quiz" hidden>
+<style>
+.top{background:var(--g);color:#fff;padding:12px 0 0;position:sticky;top:0;z-index:2}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+.row b{font-size:19px;font-variant-numeric:tabular-nums}.row button{min-height:44px;padding:6px 12px;border-color:#ffffff80}
+.rd{height:34px;margin-top:8px;background:#30373a;position:relative;overflow:hidden}
+.rd i{position:absolute;top:15px;height:4px;width:1.9%;background:#8b9598;border-radius:2px}.rd i.a{background:#4fe39a}.rd i.e{background:#ff7b7b}
+.rd svg{position:absolute;top:4px;width:46px;height:25px;transition:left .5s}
+.q{padding-block:22px 40px}.q .t{font-size:clamp(20px,5.2vw,25px);line-height:1.3;font-weight:600;margin:6px 0 18px}
+.sg{display:block;width:150px;height:150px;margin:8px auto 14px}
+.op{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:10px;padding:12px;font-weight:400;min-height:58px;line-height:1.35;color:var(--ink)}
+.op b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:800}
+.op em{font-style:normal;font-weight:800;font-size:14px;margin-left:auto;flex:none}
+.op.c{border-color:var(--ok);background:var(--okb)}.op.c em{color:var(--ok)}.op.x{border-color:var(--no);background:var(--nob)}.op.x em{color:var(--no)}
+.op:disabled{cursor:default}.op.x{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{background:var(--card);border-radius:12px;padding:16px;margin-top:16px}.fb strong{display:block;font-size:20px}.fb button{width:100%;margin-top:14px}
+.ask{background:var(--card);border-radius:12px;padding:16px;margin-top:16px}.ask div{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.ask button{flex:1}
+</style>
+<div class="top"><div class="w"><div class="row"><span id="num"></span><b id="clk"></b><span id="pts"></span><button id="out">Sair</button></div></div><div class="rd" id="rd"></div></div>
+<div class="w">
+<div class="ask" id="ask" hidden><p>Sair apaga este simulado, e ele não entra no ranking.</p><div><button id="nao">Continuar</button><button id="sim">Sair</button></div></div>
+<div class="q" id="q"></div></div>
+</main>
+
+<main id="fim" hidden>
+<style>
+.res{color:#fff;background:var(--g);padding:34px 0 30px}.res.r{background:#a3161e}
+.res .n{font-size:clamp(76px,22vw,128px);font-weight:800;line-height:.95}.res .n small{font-size:.35em}
+.res h1{font-size:34px;line-height:1.1}.bt{display:flex;gap:10px;flex-wrap:wrap;padding-block:20px}.bt button{flex:1 1 200px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:4px 10px;margin:14px 0 30px}.ar span:nth-child(3n+2){text-align:right;font-weight:800}
+.ar u{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:10px}.ar u i{display:block;height:100%;background:var(--ok)}
+.er{border-top:2px solid var(--line);padding:16px 0}.er .sg{width:90px;height:90px;margin:0 0 8px}.er p{margin-top:4px}.ce{color:var(--ok);font-weight:600}.xe{color:var(--no)}
+</style>
+<div class="res" id="res"><div class="w"><h1 id="vd"></h1><div class="n" id="nt"></div><p id="tx"></p></div></div>
+<div class="w"><div class="bt"><button class="p" id="de">Novo simulado</button><button id="ini">Início</button></div>
+<h2>Acertos por assunto</h2><div class="ar" id="ar"></div><div id="er"></div></div>
+</main>
+
+<section id="rk"><style>
+#rk{background:var(--card);padding:28px 0 36px}ol{list-style:none;margin:14px 0 10px;padding:0}
+#rk li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#rk li>b{font-size:24px;font-weight:800}#rk li>span{overflow-wrap:anywhere;font-weight:600}#rk li small{display:block;font-weight:400;color:var(--mut);font-size:14px}#rk li>strong{font-size:22px}
+#rk li.eu{box-shadow:inset 0 0 0 2px var(--ok);border-radius:8px;padding-inline:8px}
+</style><div class="w"><h2>Ranking</h2><ol id="ls"></ol><p class="m" id="ri"></p>
+<p class="m" style="margin-top:18px">Material de estudo independente, sem vínculo com o Detran. As questões foram redigidas a partir dos temas e gabaritos do <a href="https://sp.sindautoescola.org.br/assets/files/detran/28108973169455ea3a391d.pdf" style="color:inherit">Banco Nacional de Questões da Senatran</a> e do Código de Trânsito Brasileiro.</p></div></section>
+
+<script src="questoes.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('cnh.'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('cnh.'+k,JSON.stringify(v))}catch{}};
+const AREA={S:'Sinalização',L:'Legislação',D:'Direção defensiva',P:'Primeiros socorros',M:'Mecânica e meio ambiente'},COTA={S:8,L:10,D:6,P:3,M:3},LIM=3600;
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+// ---- placas ----
+const seta='M44 78V44H32L50 20L68 44H56V78Z',esq='M66 78V46H44V58L22 40L44 22V34H78V78Z';
+const barra='<path d="M22 22L78 78" stroke="#d5121e" stroke-width="8"/>',G=d=>`<path d="${d}" fill="#111"/>`,L=(d,w=7)=>`<path d="${d}" fill="none" stroke="#111" stroke-width="${w}"/>`,T=(t,y,s)=>`<text x="50" y="${y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="#111" font-family="Overpass,Arial">${t}</text>`;
+const O=(d,b='')=>`<circle cx="50" cy="50" r="48" fill="#fff"/>${d}${b}<circle cx="50" cy="50" r="43" fill="none" stroke="#d5121e" stroke-width="10"/>`;
+const A=d=>`<rect x="17" y="17" width="66" height="66" rx="5" transform="rotate(45 50 50)" fill="#ffcc00" stroke="#111" stroke-width="2.5"/>${d}`;
+const car=(x,y,c)=>`<path transform="translate(${x} ${y})" d="M0 22V12L4 2Q5 0 7 0H17Q19 0 20 2L24 12V22H19V18H5V22Z" fill="${c}"/>`;
+const duas=G('M34 76V44H26L38 24L50 44H42V76Z')+G('M58 24V56H50L62 76L74 56H66V24Z');
+const P={
+R1:'<path d="M30 2H70L98 30V70L70 98H30L2 70V30Z" fill="#d5121e" stroke="#fff" stroke-width="3"/><text x="50" y="61" font-size="30" font-weight="800" text-anchor="middle" fill="#fff" font-family="Overpass,Arial">PARE</text>',
+R2:'<path d="M8 12H92L50 88Z" fill="#fff" stroke="#d5121e" stroke-width="12" stroke-linejoin="round"/>',
+R3:O(G(seta),barra),R4a:O(G(esq),barra),R5a:O(G('M66 78V46Q66 38 56 38Q46 38 46 46V54H56L40 74L24 54H34V46Q34 26 56 26Q78 26 78 46V78Z'),barra),
+R6a:O(T('E',69,54),barra),R6b:O(T('E',69,54)),R6c:O(T('E',69,54),barra+'<path d="M78 22L22 78" stroke="#d5121e" stroke-width="8"/>'),
+R7:O(car(23,38,'#d5121e')+car(53,38,'#111'),barra),R19:O(T('60',62,40)+T('km/h',76,13)),R25a:O(G(esq)),R26:O(G(seta)),R28:O(duas),
+R33:O('<g transform="translate(100 0) scale(-1 1)">'+[0,120,240].map(a=>`<g transform="rotate(${a} 50 50)"><path d="M29 62A24 24 0 0 1 38 29" fill="none" stroke="#111" stroke-width="8"/><path d="M32 18L52 26L38 41Z" fill="#111"/></g>`).join('')+'</g>'),
+R12:O(`<g fill="none" stroke="#111" stroke-width="4"><circle cx="32" cy="58" r="12"/><circle cx="68" cy="58" r="12"/><path d="M32 58L43 40H62L68 58M43 40L50 58H32M50 58L62 40M60 33H68M62 40L60 33M38 36H47"/></g>`,barra),
+R15:O(T('3,0 m',58,23)+G('M40 18H60L50 34Z')+G('M40 82H60L50 66Z')),
+A2a:A(L('M58 78V56Q58 44 44 40',9)+G('M50 26L26 36L44 53Z')),A6:A(L('M50 24V76M24 50H76',11)),
+A12:A('<g transform="translate(100 0) scale(-1 1)">'+[0,120,240].map(a=>`<g transform="rotate(${a} 50 50)"><path d="M34 60A19 19 0 0 1 41 33" fill="none" stroke="#111" stroke-width="6"/><path d="M36 25L52 31L41 43Z" fill="#111"/></g>`).join('')+'</g>'),
+A14:A('<rect x="38" y="22" width="24" height="56" rx="5" fill="#111"/><circle cx="50" cy="32" r="7" fill="#e0202b"/><circle cx="50" cy="50" r="7" fill="#ffcc00"/><circle cx="50" cy="68" r="7" fill="#19a35b"/>'),
+A18:A(G('M20 60H32Q50 32 68 60H80V66H20Z')),A21:A(L('M34 74V60L43 48V28M66 74V60L57 48V28',7)),A25:A(duas),
+A28:A(car(38,24,'#111')+L('M42 50Q34 56 42 62T42 76M58 50Q50 56 58 62T58 76',4)),
+A32:A('<circle cx="51" cy="26" r="6" fill="#111"/>'+L('M51 34L48 52L58 62L60 74M48 52L42 64L34 72M50 38L38 48M50 38L62 48',6)),
+A41:'<g stroke="#111" stroke-width="1.5"><rect x="0" y="41" width="100" height="18" fill="#fff" transform="rotate(40 50 50)"/><rect x="0" y="41" width="100" height="18" fill="#fff" transform="rotate(-40 50 50)"/></g>'
+};
+const placa=q=>q[7]?`<svg class="sg" viewBox="0 0 100 100" role="img" aria-label="Placa de trânsito da questão">${P[q[7]]}</svg>`:'';
+
+// ---- sorteio: primeiro as que você ainda não viu, depois as vistas há mais tempo ----
+let vis=get('vistas',{}),j=get('jogo',null),nome=get('nome','');
+function sorteia(){
+  const r=[],n=Date.now();
+  for(const a in COTA){
+    const ids=mix(QUESTOES.map((q,i)=>i).filter(i=>QUESTOES[i][0]===a));
+    ids.sort((x,y)=>(vis[x]||0)-(vis[y]||0)).slice(0,COTA[a]).forEach(i=>r.push(i));
+  }
+  r.forEach(i=>vis[i]=n);put('vistas',vis);
+  return mix(r);
+}
+function tela(t){for(const x of ['home','quiz','fim'])$(x).hidden=x!==t;$('rk').hidden=t==='quiz';scrollTo(0,0);
+  if(t==='home'){const f=QUESTOES.filter((q,i)=>!vis[i]).length;$('nov').textContent=f>=30?`Cada rodada sorteia questões que você ainda não viu. Faltam ${f} de ${QUESTOES.length}.`:'Você já passou por quase todo o banco. Agora voltam primeiro as questões vistas há mais tempo.'}}
+function comeca(){
+  nome=$('nome').value.trim().slice(0,20)||'Condutor';$('nome').value=nome;put('nome',nome);
+  j={qs:sorteia().map(i=>({i,o:mix([0,1,2,3]),r:null})),n:0,s:0};put('jogo',j);tela('quiz');mostra();
+}
+const certo=x=>x.r!==null&&x.o[x.r]===0,acertos=()=>j.qs.filter(certo).length;
+function painel(){
+  $('num').textContent=`${j.n+1} de 30`;$('pts').textContent=acertos()+(acertos()===1?' acerto':' acertos');
+  const car=$('car');const h=j.qs.map((x,k)=>`<i class="${x.r===null?'':certo(x)?'a':'e'}" style="left:${1+k*3.28}%"></i>`).join('');
+  if(!car)$('rd').innerHTML=`<span id="dz"></span><svg id="car" viewBox="0 0 46 25" aria-hidden="true"><path d="M2 18V13Q3 10 9 9L16 2H30L37 9Q44 10 44 14V18Z" fill="#e23a40"/><path d="M13 9L18 4H22V9ZM24 4H29L34 9H24Z" fill="#cdeaf2"/><circle cx="12" cy="19" r="5" fill="#111" stroke="#ccc"/><circle cx="35" cy="19" r="5" fill="#111" stroke="#ccc"/></svg>`;
+  $('dz').innerHTML=h;$('car').style.left=`calc(${(j.n+(j.qs[j.n].r!==null))/30} * (100% - 48px))`;
+}
+function mostra(){
+  const x=j.qs[j.n],q=QUESTOES[x.i],f=x.r!==null;painel();
+  $('q').innerHTML=`<p class="m">${AREA[q[0]]}</p>${placa(q)}<p class="t" id="en" tabindex="-1">${esc(q[1])}</p>`+
+   x.o.map((o,k)=>{const c=f&&o===0,e=f&&k===x.r&&o;return`<button class="op ${c?'c':e?'x':''}" data-k="${k}" ${f?'disabled':''}><b>${'ABCD'[k]}</b><span>${esc(q[2+o])}</span>${c?'<em>Certa</em>':e?'<em>Sua resposta</em>':''}</button>`}).join('')+
+   (f?`<div class="fb" role="status"><strong style="color:var(--${certo(x)?'ok':'no'})">${certo(x)?'Acertou!':'Errou. A certa é a '+'ABCD'[x.o.indexOf(0)]+'.'}</strong><p>${esc(q[6])}</p><button class="p" id="nx">${j.n<29?'Próxima':'Ver resultado'}</button></div>`:'');
+}
+function responde(k){const x=j.qs[j.n];if(x.r!==null)return;x.r=k;put('jogo',j);mostra();
+  const b=$('nx');b.focus({preventScroll:true});b.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function prox(){if(j.n<29){j.n++;put('jogo',j);mostra();scrollTo(0,0);$('en').focus({preventScroll:true})}else acaba()}
+function acaba(tempo){
+  const a=acertos(),ok=a>=20,d=j.qs;
+  $('res').className='res'+(ok?'':' r');$('vd').textContent=ok?'Aprovado':tempo?'O tempo acabou':'Reprovado';
+  $('nt').innerHTML=`${a}<small> de 30</small>`;
+  $('tx').textContent=`Tempo: ${mmss(j.s)}. `+(ok?a===30?'Gabaritou!':`Você passou com ${a-20} acima do mínimo.`:`${20-a===1?'Faltou 1 acerto':'Faltaram '+(20-a)+' acertos'} para passar.`);
+  $('ar').innerHTML=Object.keys(COTA).map(k=>{const t=d.filter(x=>QUESTOES[x.i][0]===k),c=t.filter(certo).length;return`<span>${AREA[k]}</span><span>${c}/${t.length}</span><u><i style="width:${c/t.length*100}%"></i></u>`}).join('');
+  const e=d.filter(x=>!certo(x));
+  $('er').innerHTML=e.length?`<h2 style="margin-bottom:14px">Para revisar</h2>`+e.map(x=>{const q=QUESTOES[x.i];return`<div class="er">${placa(q)}<b>${esc(q[1])}</b><p class="xe">${x.r===null?'Sem resposta':'Você marcou: '+esc(q[2+x.o[x.r]])}</p><p class="ce">Certa: ${esc(q[2])}</p><p class="m">${esc(q[6])}</p></div>`}).join(''):'';
+  const reg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),nome,acertos:a,seg:j.s,pontos:a*10000-j.s,em:Date.now()};
+  j=null;put('jogo',null);meus.push(reg);meus=meus.slice(-200);put('rank',meus);ult=reg.id;lista();envia(reg);tela('fim');
+}
+
+// ---- ranking: aparelho + compartilhado ----
+let meus=get('rank',[]),rem=[],db=null,ult='',est='';
+function lista(){
+  const m=new Map(),p={};[...rem,...meus].forEach(r=>{if(r&&r.id&&Number.isFinite(r.pontos))m.set(r.id,r)});
+  for(const r of m.values()){const k=String(r.nome).trim().toLowerCase(),o=p[k];if(!o)p[k]={b:r,n:1,u:r.id===ult};else{o.n++;if(r.pontos>o.b.pontos)o.b=r;if(r.id===ult)o.u=true}}
+  const t=Object.values(p).sort((a,b)=>b.b.pontos-a.b.pontos).slice(0,20);
+  $('ls').innerHTML=t.map((o,i)=>`<li class="${o.u?'eu':''}"><b>${i+1}</b><span>${esc(o.b.nome)}<small>${mmss(Number(o.b.seg)||0)}, ${o.n} ${o.n===1?'simulado':'simulados'}</small></span><strong>${esc(o.b.acertos)}/30</strong></li>`).join('');
+  $('ri').textContent=(t.length?'Vale o melhor resultado de cada nome. No empate, ganha o menor tempo. ':'Ninguém pontuou ainda. Termine um simulado para abrir o ranking. ')+est;
+}
+async function envia(r){if(!db)return;try{await db.doc('ranking/'+r.id).set(r);put('pend',get('pend',[]).filter(i=>i!==r.id))}
+  catch{est='Seu resultado ficou salvo só neste aparelho.';put('pend',[...new Set([...get('pend',[]),r.id])]);lista()}}
+(async()=>{try{
+  db=await window.claude?.use?.('db')||null;
+  if(!db){est='Resultados salvos neste aparelho.';return lista()}
+  const f=get('pend',null);(f===null?meus:meus.filter(r=>f.includes(r.id))).forEach(envia);if(f===null)put('pend',[]);
+  db.collection('ranking').orderBy('pontos','desc').limit(200).onSnapshot(s=>{rem=s.docs.map(d=>d.data());lista()},()=>{est='Ranking compartilhado indisponível agora.';lista()});
+}catch{est='Resultados salvos neste aparelho.';lista()}})();
+
+// ---- eventos ----
+setInterval(()=>{if(!j||$('quiz').hidden||document.hidden)return;if(j.qs[j.n].r===null||j.n<29)j.s++;$('clk').textContent=mmss(Math.max(0,LIM-j.s));if(j.s%5===0)put('jogo',j);if(j.s>=LIM)acaba(true)},1000);
+$('nome').value=nome;$('go').onclick=comeca;$('de').onclick=comeca;$('ini').onclick=()=>tela('home');
+$('nome').onkeydown=e=>{if(e.key==='Enter')comeca()};$('nome').oninput=()=>put('nome',$('nome').value);
+$('out').onclick=()=>{$('ask').hidden=false;scrollTo(0,0);$('nao').focus()};$('nao').onclick=()=>$('ask').hidden=true;
+$('sim').onclick=()=>{$('ask').hidden=true;j=null;put('jogo',null);tela('home')};
+$('q').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='nx'?prox():responde(+b.dataset.k)};
+addEventListener('keydown',e=>{if($('quiz').hidden||!j||e.ctrlKey||e.metaKey||e.altKey||j.qs[j.n].r!==null)return;const k='abcd'.indexOf(e.key.toLowerCase()),n='1234'.indexOf(e.key);if(e.key.length===1&&(k>=0||n>=0))responde(k>=0?k:n)});
+lista();
+if(j&&j.qs?.length===30&&j.qs.every(x=>QUESTOES[x.i])){tela('quiz');$('clk').textContent=mmss(LIM-j.s);mostra()}else{j=null;tela('home')}
+}</script></body></html>

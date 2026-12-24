@@ -13,6 +13,7 @@ Joguinhos feitos em HTML, CSS e JavaScript puro. Rodam direto no navegador, sem 
 | 🧪 **LabRemember** | [Jogar agora](https://jefersondeoliveira.github.io/mini-games-html/labremember/) | [`labremember/`](labremember/) |
 | 👁️ **Treino de Lash** | [Jogar agora](https://jefersondeoliveira.github.io/mini-games-html/lash/) | [`lash/`](lash/) |
 | 💖 **Lash Studio** | [Jogar agora](https://jefersondeoliveira.github.io/mini-games-html/lash-studio/) | [`lash-studio/`](lash-studio/) |
+| 🚗 **Simulado da CNH** | [Jogar agora](https://jefersondeoliveira.github.io/mini-games-html/simulado-cnh/) | [`simulado-cnh/`](simulado-cnh/) |
 
 ### 🍦 Sorveteria Arco-Íris
 
@@ -66,6 +67,17 @@ Um simulador do atendimento de extensão de cílios, sem roteiro:
 - Ao **entregar o espelho**, a cliente avalia de 1 a 5 estrelas: paga o valor cheio com gorjeta se ficou perfeito, paga menos ou reclama dizendo o que deu errado.
 - O **caixa do dia** soma os atendimentos e o recorde fica salvo no aparelho.
 - Feito para o **celular deitado**, com botão de tela cheia. Os mapas de cada efeito e os preços ficam nos blocos `ESTILOS` e `PRECO`, no topo do código.
+
+### 🚗 Simulado da CNH
+
+Treino para a prova teórica do Detran, no formato atual: 30 questões, 60 minutos e aprovação com 20 acertos.
+
+- **Correção na hora:** se errar, mostra a alternativa certa e explica o motivo.
+- **158 questões**, com placas desenhadas. Cada rodada prioriza as que você ainda não viu: são 5 simulados sem repetir.
+- No fim, mostra os **acertos por assunto** e a lista de erros para revisar.
+- **Ranking** por nome, salvo só no navegador do aparelho.
+- Questões redigidas a partir dos temas do Banco Nacional de Questões da Senatran e do Código de Trânsito Brasileiro. Sem vínculo com o Detran.
+- Para incluir questões, acrescente no fim da lista em [`simulado-cnh/questoes.js`](simulado-cnh/questoes.js).
 
 ## Como rodar localmente
 
