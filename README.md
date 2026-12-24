@@ -76,6 +76,9 @@ Treino para a prova teórica do Detran, no formato atual: 30 questões, 60 minut
 - **158 questões**, com placas desenhadas. Cada rodada prioriza as que você ainda não viu: são 5 simulados sem repetir.
 - No fim, mostra os **acertos por assunto** e a lista de erros para revisar.
 - **Ranking** por nome, salvo só no navegador do aparelho.
+- Pode ser **instalado** como app pelo botão "Instalar como app" e depois funciona **sem internet**:
+  - **Android/Chrome:** toque no botão e confirme.
+  - **iPhone/iPad:** no Safari, toque em *Compartilhar* e depois em *Adicionar à Tela de Início*.
 - Questões redigidas a partir dos temas do Banco Nacional de Questões da Senatran e do Código de Trânsito Brasileiro. Sem vínculo com o Detran.
 - Para incluir questões, acrescente no fim da lista em [`simulado-cnh/questoes.js`](simulado-cnh/questoes.js).
 
